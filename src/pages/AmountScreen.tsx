@@ -35,7 +35,7 @@ const AmountScreen = () => {
     const id = setTimeout(() => {
       setFollowers(randomFollowers());
       setIsHandleLoading(false);
-    }, 4000);
+    }, 600);
     return () => clearTimeout(id);
   }, [transferName]);
 
@@ -56,21 +56,21 @@ const AmountScreen = () => {
       const currentBalance = getBalance();
       const transferAmount = parseFloat(amount) || 0;
       setBalance(currentBalance - transferAmount);
-      
+
       saveTransaction({
         recipient: displayHandle,
         amount: transferAmount,
-        date: new Date().toLocaleString("en-US", { 
-          month: 'numeric', 
-          day: 'numeric', 
-          year: 'numeric', 
-          hour: 'numeric', 
-          minute: '2-digit', 
-          second: '2-digit', 
-          hour12: false 
+        date: new Date().toLocaleString("en-US", {
+          month: 'numeric',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
         }).replace(',', '')
       });
-      
+
       navigate("/confirmation");
     }, 3000);
 
